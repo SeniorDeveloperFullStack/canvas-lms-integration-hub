@@ -20,7 +20,8 @@ The current milestone focuses on a clean Next.js admin dashboard shell. Real Can
 - Pages for Dashboard, Canvas Connection, Courses, Users, Enrollments, Sync Logs, and Settings
 - Reusable UI components for page headers, stat cards, status panels, and data tables
 - Placeholder Canvas data for realistic dashboard flow
-- Initial Prisma schema for courses, users, enrollments, and sync logs
+- Prisma schema for Canvas connections, courses, users, enrollments, and sync logs
+- TypeScript seed data for local development
 - Environment example for PostgreSQL and future Canvas credentials
 
 ## Getting Started
@@ -49,12 +50,26 @@ Open `http://localhost:3000` to view the dashboard.
 
 The Prisma schema is defined in `prisma/schema.prisma` and expects a PostgreSQL database URL in `DATABASE_URL`.
 
+Create `.env` from `.env.example` and point `DATABASE_URL` at a PostgreSQL database:
+
+```bash
+DATABASE_URL="postgresql://postgres:postgres@localhost:5432/canvas_hub?schema=public"
+```
+
 After configuring PostgreSQL, generate the Prisma client and run a migration:
 
 ```bash
 npm run prisma:generate
 npm run prisma:migrate
 ```
+
+Seed the database with sample Canvas connection, course, user, enrollment, and sync log records:
+
+```bash
+npm run db:seed
+```
+
+The seed uses local sample data only. It does not call the real Canvas API.
 
 ## Roadmap
 
@@ -67,3 +82,5 @@ npm run prisma:migrate
 ## Portfolio Goal
 
 This project is designed to show practical full-stack architecture: a polished admin UI, durable relational storage, external SaaS API integration, and cloud-based background processing.
+
+
