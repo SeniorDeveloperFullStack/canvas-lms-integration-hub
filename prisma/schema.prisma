@@ -3,53 +3,98 @@ generator client {
 }
 
 datasource db {
-  provider = "postgresql"
+  provider = "sqlite"
   url      = env("DATABASE_URL")
 }
 
+model CanvasConnection {
+  id           String       @id @default(cuid())
+  name         String
+  baseUrl      String
+  status       String       @default("DISCONNECTED")
+  accountId    String?
+  lastSyncedAt DateTime?
+  courses      Course[]
+  users        User[]
+  enrollments  Enrollment[]
+  syncLogs     SyncLog[]
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+
+  @@index([status])
+}
+
 model Course {
-  id          String       @id @default(cuid())
-  canvasId    String       @unique
-  courseCode  String
-  name        String
-  term        String?
-  state       String
-  enrollments Enrollment[]
-  createdAt   DateTime     @default(now())
-  updatedAt   DateTime     @updatedAt
+  id                 String           @id @default(cuid())
+  canvasId           String
+  courseCode         String
+  name               String
+  term               String?
+  workflowState      String           @default("UNPUBLISHED")
+  canvasConnectionId String
+  canvasConnection   CanvasConnection @relation(fields: [canvasConnectionId], references: [id], onDelete: Cascade)
+  enrollments        Enrollment[]
+  createdAt          DateTime         @default(now())
+  updatedAt          DateTime         @updatedAt
+
+  @@unique([canvasConnectionId, canvasId])
+  @@index([courseCode])
+  @@index([workflowState])
 }
 
 model User {
-  id          String       @id @default(cuid())
-  canvasId    String       @unique
-  name        String
-  email       String       @unique
-  role        String
-  state       String
-  enrollments Enrollment[]
-  createdAt   DateTime     @default(now())
-  updatedAt   DateTime     @updatedAt
+  id                 String           @id @default(cuid())
+  canvasId           String
+  name               String
+  email              String
+  role               String
+  workflowState      String           @default("ACTIVE")
+  canvasConnectionId String
+  canvasConnection   CanvasConnection @relation(fields: [canvasConnectionId], references: [id], onDelete: Cascade)
+  enrollments        Enrollment[]
+  createdAt          DateTime         @default(now())
+  updatedAt          DateTime         @updatedAt
+
+  @@unique([canvasConnectionId, canvasId])
+  @@unique([canvasConnectionId, email])
+  @@index([role])
+  @@index([workflowState])
 }
 
 model Enrollment {
-  id        String   @id @default(cuid())
-  canvasId  String   @unique
-  type      String
-  state     String
-  courseId  String
-  userId    String
-  course    Course   @relation(fields: [courseId], references: [id])
-  user      User     @relation(fields: [userId], references: [id])
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  id                 String           @id @default(cuid())
+  canvasId           String
+  type               String
+  state              String           @default("ACTIVE")
+  canvasConnectionId String
+  canvasConnection   CanvasConnection @relation(fields: [canvasConnectionId], references: [id], onDelete: Cascade)
+  courseId           String
+  userId             String
+  course             Course           @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  user               User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt          DateTime         @default(now())
+  updatedAt          DateTime         @updatedAt
+
+  @@unique([canvasConnectionId, canvasId])
+  @@unique([courseId, userId, type])
+  @@index([state])
+  @@index([type])
 }
 
 model SyncLog {
-  id          String   @id @default(cuid())
-  jobType     String
-  status      String
-  message     String
-  recordsSeen Int      @default(0)
-  startedAt   DateTime @default(now())
-  finishedAt  DateTime?
+  id                 String           @id @default(cuid())
+  jobType            String
+  status             String
+  message            String
+  recordsSynced      Int              @default(0)
+  canvasConnectionId String
+  canvasConnection   CanvasConnection @relation(fields: [canvasConnectionId], references: [id], onDelete: Cascade)
+  startedAt          DateTime         @default(now())
+  finishedAt         DateTime?
+  createdAt          DateTime         @default(now())
+  updatedAt          DateTime         @updatedAt
+
+  @@index([jobType])
+  @@index([status])
+  @@index([startedAt])
 }

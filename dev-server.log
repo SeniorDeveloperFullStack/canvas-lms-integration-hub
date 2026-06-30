@@ -4,10 +4,18 @@
 
   ▲ Next.js 14.2.35
   - Local:        http://localhost:3000
+  - Environments: .env
 
  ✓ Starting...
- ✓ Ready in 4.1s
- ○ Compiling / ...
- ✓ Compiled / in 3.3s (522 modules)
- GET / 200 in 3588ms
- ✓ Compiled in 307ms (263 modules)
+ ✓ Ready in 3s
+ ○ Compiling /canvas-connection ...
+ ✓ Compiled /canvas-connection in 4s (519 modules)
+ GET /canvas-connection 200 in 4267ms
+ ✓ Compiled in 268ms (263 modules)
+ ✓ Compiled /_not-found in 312ms (522 modules)
+ GET /canvas-connection 404 in 667ms
+ GET /_next/static/css/app/layout.css?v=1782856858890 404 in 48ms
+ GET /_next/static/chunks/main-app.js?v=1782856858890 404 in 46ms
+ GET /_next/static/chunks/app-pages-internals.js 404 in 45ms
+ ✓ Compiled /api/sync/full in 217ms (62 modules)
+ POST /api/sync/full?source=real 500 in 404ms
