@@ -1,0 +1,13 @@
+
+> canvas-lms-integration-hub@0.1.0 dev
+> next dev
+
+  ▲ Next.js 14.2.35
+  - Local:        http://localhost:3000
+
+ ✓ Starting...
+ ✓ Ready in 4.1s
+ ○ Compiling / ...
+ ✓ Compiled / in 3.3s (522 modules)
+ GET / 200 in 3588ms
+ ✓ Compiled in 307ms (263 modules)

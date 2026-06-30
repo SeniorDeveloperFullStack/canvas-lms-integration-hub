@@ -1,0 +1,25 @@
+import type { Config } from "tailwindcss";
+
+const config: Config = {
+  content: [
+    "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
+    "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
+    "./src/app/**/*.{js,ts,jsx,tsx,mdx}"
+  ],
+  theme: {
+    extend: {
+      colors: {
+        ink: "#17202a",
+        canvas: "#f7f9fb",
+        lagoon: "#0f766e",
+        ember: "#c2410c"
+      },
+      boxShadow: {
+        soft: "0 12px 32px rgba(23, 32, 42, 0.08)"
+      }
+    }
+  },
+  plugins: []
+};
+
+export default config;

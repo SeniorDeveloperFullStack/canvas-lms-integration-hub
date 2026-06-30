@@ -1,0 +1,55 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Course {
+  id          String       @id @default(cuid())
+  canvasId    String       @unique
+  courseCode  String
+  name        String
+  term        String?
+  state       String
+  enrollments Enrollment[]
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+}
+
+model User {
+  id          String       @id @default(cuid())
+  canvasId    String       @unique
+  name        String
+  email       String       @unique
+  role        String
+  state       String
+  enrollments Enrollment[]
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+}
+
+model Enrollment {
+  id        String   @id @default(cuid())
+  canvasId  String   @unique
+  type      String
+  state     String
+  courseId  String
+  userId    String
+  course    Course   @relation(fields: [courseId], references: [id])
+  user      User     @relation(fields: [userId], references: [id])
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model SyncLog {
+  id          String   @id @default(cuid())
+  jobType     String
+  status      String
+  message     String
+  recordsSeen Int      @default(0)
+  startedAt   DateTime @default(now())
+  finishedAt  DateTime?
+}
